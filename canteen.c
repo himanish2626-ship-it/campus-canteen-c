@@ -149,19 +149,21 @@ void logSale(int orderNo, float total, int itemsSold) {
     fclose(fp);
 }
 
+
 void showMenu(const Menu *m) {
     printf("\n================ TODAY'S MENU ================\n");
-    printf("%-4s %-22s %-10s %-10s\n", "ID", "ITEM", "PRICE(Rs)", "AVAILABLE");
+    printf("%-4s %-22s %-10s\n", "ID", "ITEM", "PRICE(Rs)");
     printf("----------------------------------------------\n");
+
     for (int i = 0; i < m->count; i++) {
         const Item *p = &m->items[i];
-        if (p->stock > 0)
-            printf("%-4d %-22s %-10.2f %-10d\n", p->id, p->name, p->price, p->stock);
-        else
-            printf("%-4d %-22s %-10.2f %-10s\n", p->id, p->name, p->price, "SOLD OUT");
+        printf("%-4d %-22s %-10.2f\n",
+               p->id, p->name, p->price);
     }
+
     printf("----------------------------------------------\n");
 }
+
 
 int qtyInCart(const Cart *c, int idx) {
     for (int i = 0; i < c->count; i++)
@@ -324,3 +326,4 @@ int main(void) {
 
     return 0;
 }
+
